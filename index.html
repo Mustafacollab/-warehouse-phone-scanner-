@@ -1,121 +1,64 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4338ca">
-<title>Mustafa’s Warehouse Scanner</title>
-<meta name="author" content="Mustafa">
-<meta name="description" content="A personal mobile barcode scanner created by Mustafa.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4338ca"><meta name="description" content="Mustafa's personal warehouse scanner and workflow launcher">
+<link rel="manifest" href="manifest.webmanifest"><title>Mustafa Warehouse Pro</title>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#f3f5fa}
-*{box-sizing:border-box}body{margin:0}.top{background:linear-gradient(110deg,#9333ea,#3730a3);color:white;padding:22px 18px 24px}
-.top small{opacity:.85;letter-spacing:.12em;font-weight:700}.top h1{margin:7px 0 3px;font-size:25px}.top p{margin:0;opacity:.9;font-size:14px}
-.owner{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:7px 11px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff18;font-size:12px;font-weight:700;letter-spacing:.02em}
-.owner-mark{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#4f46e5;font-size:12px;font-weight:900}
-.brandline{font-size:11px;color:#6b7280;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
-main{max-width:620px;margin:auto;padding:16px}.card{background:white;border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 5px 20px #1720330d}
-h2{font-size:17px;margin:0 0 12px}.muted{color:#697386;font-size:13px}
-#reader{width:100%;overflow:hidden;border-radius:12px;background:#101827;min-height:90px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-button,.btn{border:0;border-radius:12px;padding:13px 12px;font-size:15px;font-weight:700;cursor:pointer}
-.primary{background:#4f46e5;color:white}.secondary{background:#eef0ff;color:#3730a3}.danger{background:#fff0f0;color:#b42318}
-button:disabled{opacity:.45;cursor:not-allowed}
-input{width:100%;padding:14px;border:1px solid #d5dbea;border-radius:11px;font-size:16px;margin:7px 0 10px}
-.result{font-size:22px;font-weight:800;overflow-wrap:anywhere;letter-spacing:.03em;margin:8px 0}
-.pill{display:inline-block;border-radius:99px;background:#ecfdf3;color:#067647;padding:5px 10px;font-size:12px;font-weight:700}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.item{padding:12px 0;border-top:1px solid #edf0f5}.item:first-child{border-top:0}
-.item strong{overflow-wrap:anywhere}.item small{color:#697386}
-.note{background:#fff8e6;color:#815500;border-radius:12px;padding:12px;font-size:13px;line-height:1.45}
-#status{font-size:13px;color:#596579;margin-top:9px;min-height:18px}
-footer{text-align:center;color:#7b8495;font-size:12px;padding:8px 0 24px}
-</style>
-</head>
-<body>
-<header class="top">
- <small>WAREHOUSE TOOL</small><h1>Mobile Barcode Scanner</h1>
- <p>Scan product • capture barcode • copy into Babylon</p>
- <div class="owner"><span class="owner-mark">M</span> Created &amp; owned by Mustafa</div>
-</header>
-<main>
- <section class="card">
-  <div class="row"><h2>1. Scan barcode</h2><span class="pill">Camera scanner</span></div>
-  <div id="reader"></div>
-  <div class="actions">
-   <button class="primary" id="start">Start camera</button>
-   <button class="secondary" id="stop" disabled>Stop camera</button>
-  </div>
-  <div id="status">Press Start camera and allow camera permission.</div>
- </section>
- <section class="card">
-  <h2>2. Latest scanned barcode</h2>
-  <div id="latest" class="result">No barcode scanned yet</div>
-  <div class="actions">
-   <button class="primary" id="copy" disabled>Copy barcode</button>
-   <button class="secondary" id="open">Open Babylon</button>
-  </div>
-  <p class="muted">Copy the barcode, then paste it into Babylon's Item Code or Carton Code field.</p>
- </section>
- <section class="card">
-  <h2>3. Manual entry / fallback</h2>
-  <input id="manual" inputmode="numeric" autocomplete="off" placeholder="Enter barcode or item code">
-  <button class="secondary" id="add" style="width:100%">Add to scan history</button>
- </section>
- <section class="card">
-  <div class="row"><h2>Scan history</h2><button class="danger" id="clear">Clear</button></div>
-  <div id="history" class="muted">No scans yet.</div>
-  <button class="secondary" id="copyall" style="width:100%;margin-top:12px" disabled>Copy all barcodes</button>
- </section>
- <div class="note"><b>Important:</b> This prototype reads barcodes and copies their values. It does not log in to Babylon, read Flipkart inventory, or submit/finish picking. Use only your authorized Babylon account. Camera access generally requires this page to be hosted on a secure HTTPS website.</div>
- <footer><div class="brandline">Mustafa’s Warehouse Scanner</div><b>Designed &amp; created by Mustafa</b><br>Personal warehouse scanning project • No login credentials are collected or stored</footer>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#f3f5fa}*{box-sizing:border-box}body{margin:0;padding-bottom:env(safe-area-inset-bottom)}button,input,select,textarea{font:inherit}button{border:0;border-radius:13px;padding:13px 15px;font-weight:750;cursor:pointer}.hero{padding:23px 18px 24px;color:#fff;background:linear-gradient(120deg,#9333ea,#3730a3)}.eyebrow{font-size:11px;letter-spacing:.15em;font-weight:850;opacity:.9}.hero h1{font-size:25px;margin:7px 0 3px}.hero p{font-size:13px;margin:0;opacity:.9}.wrap{max-width:720px;margin:auto;padding:14px}.card{background:#fff;border-radius:18px;padding:15px;margin-bottom:13px;box-shadow:0 5px 22px #18213b0c}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.title{font-size:17px;font-weight:850;margin:0 0 12px}.muted{font-size:13px;color:#687386;line-height:1.45}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{min-height:100px;text-align:left;background:#eef0ff;color:#3730a3;border:1px solid #e1e5ff;padding:13px}.tile.active{background:#4f46e5;color:white}.tile .ico{font-size:23px;display:block;margin-bottom:5px}.tile b{display:block}.tile small{display:block;opacity:.8;font-size:11px;margin-top:3px}.pill{background:#e9fff3;color:#067647;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:850}.primary{background:#4f46e5;color:#fff}.secondary{background:#eef0ff;color:#3730a3}.danger{background:#fff0f0;color:#b42318}.full{width:100%}label{display:block;font-size:12px;font-weight:800;color:#4b5565;margin:11px 0 5px}input,select,textarea{width:100%;border:1px solid #d7deea;border-radius:11px;padding:12px;background:#fff;color:#172033}textarea{min-height:72px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#reader{min-height:80px;border-radius:12px;overflow:hidden;background:#101827}#reader video{object-fit:cover}.status{font-size:12px;color:#596579;min-height:18px;margin-top:8px}.code{font-size:21px;font-weight:900;overflow-wrap:anywhere;margin:10px 0}.listrow{border-top:1px solid #edf0f5;padding:10px 0;font-size:13px;overflow-wrap:anywhere}.listrow small{display:block;color:#788295;margin-top:3px}.hidden{display:none!important}.tabbar{display:flex;gap:7px;overflow:auto;padding:3px 0 10px}.tabbar button{white-space:nowrap;padding:9px 12px;font-size:12px}.warn{background:#fff7e5;color:#815500;border-radius:12px;padding:12px;font-size:12px;line-height:1.5}.footer{text-align:center;color:#8992a2;font-size:11px;padding:8px 0 22px}.sectionhead{font-size:14px;font-weight:850;margin:0 0 8px}.tiny{font-size:11px;color:#7b8495}
+</style></head><body>
+<header class="hero"><div class="eyebrow">PERSONAL WAREHOUSE WORKSPACE</div><h1>Mustafa Warehouse Pro</h1><p>Designed &amp; created by Mustafa • Android warehouse companion</p></header>
+<main class="wrap">
+<section class="card"><div class="row"><h2 class="title">Workspace</h2><span class="pill">MUSTAFA EDITION</span></div>
+<div class="grid">
+<button class="tile" data-page="babylon"><span class="ico">🌐</span><b>Babylon</b><small>Open official warehouse portal</small></button>
+<button class="tile" data-page="scanner"><span class="ico">▦</span><b>Barcode Scanner</b><small>Camera + manual entry</small></button>
+<button class="tile" data-page="qc"><span class="ico">☑</span><b>Item QC</b><small>Open QC + checklist</small></button>
+<button class="tile" data-page="stn"><span class="ico">🚚</span><b>STN</b><small>STN portal + scan list</small></button>
+<button class="tile" data-page="picking"><span class="ico">📦</span><b>Picking</b><small>Task picking portal + list</small></button>
+<button class="tile" data-page="history"><span class="ico">◷</span><b>Scan History</b><small>Recent captured codes</small></button>
+</div></section>
+<section id="page-babylon" class="page card hidden"><h2 class="title">Babylon warehouse portal</h2><p class="muted">Open Babylon in a new browser tab. Sign in using your authorized account. This app does not collect or store your login details.</p>
+<button class="primary full" onclick="openLink('https://babylon.myntrainfo.com/')">Open Babylon home ↗</button>
+<div class="actions"><button class="secondary" onclick="openLink('https://babylon.myntrainfo.com/Itemqc/index')">Open Item QC ↗</button><button class="secondary" onclick="openLink('https://babylon.myntrainfo.com/Stn/Index')">Open STN ↗</button></div>
+<p class="tiny">Picking / Task Picking can be opened from Babylon's own menu after login. Portal addresses may change; use the menu if a shortcut does not load.</p></section>
+<section id="page-scanner" class="page hidden">
+<div class="card"><div class="row"><h2 class="title">Camera barcode scanner</h2><span class="pill">LIVE CAMERA</span></div><div id="reader"></div><div class="actions"><button id="start" class="primary">Start camera</button><button id="stop" class="secondary" disabled>Stop camera</button></div><div id="camstatus" class="status">Allow camera access when prompted. Camera works on HTTPS.</div></div>
+<div class="card"><h2 class="title">Latest captured code</h2><div id="latest" class="code">No barcode yet</div><div class="actions"><button id="copyLatest" class="primary" disabled>Copy code</button><button class="secondary" onclick="openLink('https://babylon.myntrainfo.com/')">Open Babylon</button></div>
+<label>Manual entry</label><input id="manualCode" placeholder="Type item / carton barcode" autocomplete="off"><button id="manualAdd" class="secondary full" style="margin-top:8px">Add manual code</button>
+<p class="muted">Use Copy, then paste the code into the relevant field in Babylon.</p></div></section>
+<section id="page-qc" class="page hidden">
+<div class="card"><h2 class="title">Item QC</h2><p class="muted">Launch the official QC page to perform the real transaction. The local checklist below is only a personal note and does not submit QC to Babylon.</p><button class="primary full" onclick="openLink('https://babylon.myntrainfo.com/Itemqc/index')">Open official Item QC ↗</button></div>
+<div class="card"><h2 class="title">Personal QC checklist</h2><label>Item code</label><input id="qcCode" placeholder="Scan or type item code"><label>Check result</label><select id="qcResult"><option>Passed</option><option>Failed</option><option>Hold / Recheck</option></select><label>Remark</label><input id="qcRemark" placeholder="Optional note"><button id="qcAdd" class="primary full" style="margin-top:10px">Save local QC note</button><div id="qcStatus" class="status"></div><div id="qcList"></div></div></section>
+<section id="page-stn" class="page hidden">
+<div class="card"><h2 class="title">STN</h2><p class="muted">Open official STN for create/search/receive actions. Scan a carton or item here to keep a local checklist while working.</p><button class="primary full" onclick="openLink('https://babylon.myntrainfo.com/Stn/Index')">Open official STN ↗</button>
+<label>STN reference</label><input id="stnRef" placeholder="Enter STN number"><label>Carton / item barcode</label><input id="stnCode" placeholder="Scan or type barcode"><button id="stnAdd" class="secondary full" style="margin-top:8px">Add to STN checklist</button><div id="stnStatus" class="status"></div></div>
+<div class="card"><div class="row"><h2 class="title">STN scanned items</h2><button id="stnCopy" class="secondary">Copy list</button></div><div id="stnList" class="muted">No items added.</div></div></section>
+<section id="page-picking" class="page hidden">
+<div class="card"><h2 class="title">Picking</h2><p class="muted">Open the official Babylon portal and use its Picklist Picking / Task Picking menu. This companion can capture and copy barcodes, but it cannot assign tasks or confirm picked items on Babylon.</p><button class="primary full" onclick="openLink('https://babylon.myntrainfo.com/')">Open Babylon for Picking ↗</button><div class="warn" style="margin-top:12px">If Babylon shows “User is not a valid task type picker”, it means your account has not been assigned the required picker task role or task. Contact your store/system admin; this app cannot bypass that permission.</div>
+<label>Picking reference / task ID</label><input id="pickRef" placeholder="Optional task or order reference"><label>Scan item barcode</label><input id="pickCode" placeholder="Scan or type barcode"><button id="pickAdd" class="secondary full" style="margin-top:8px">Add to personal picking list</button><div id="pickStatus" class="status"></div></div>
+<div class="card"><div class="row"><h2 class="title">Personal picking list</h2><button id="pickCopy" class="secondary">Copy list</button></div><div id="pickList" class="muted">No items added.</div></div></section>
+<section id="page-history" class="page hidden"><div class="card"><div class="row"><h2 class="title">Scan history</h2><button id="clearHistory" class="danger">Clear</button></div><div id="historyList" class="muted">No scans yet.</div><button id="copyAll" class="secondary full" style="margin-top:10px" disabled>Copy all scanned codes</button></div></section>
+<section class="warn"><b>System connection notice:</b> Babylon login, QC submission, STN transactions, picker task assignment and picking confirmation remain inside the official Babylon system. This independent app does not connect to Babylon's private APIs or automate authenticated actions. Never enter your password, OTP, customer details or confidential data into this app.</section>
+<footer class="footer">Mustafa Warehouse Pro • Personal Android companion</footer>
 </main>
 <script>
-let scanner=null, running=false, latest="", scans=[];
-const $=id=>document.getElementById(id);
-function setStatus(s){$("status").textContent=s}
-function addScan(code){
- code=String(code||"").trim(); if(!code)return;
- latest=code; scans.unshift({code,time:new Date().toLocaleTimeString()});
- $("latest").textContent=code;$("copy").disabled=false;$("copyall").disabled=false;
- $("manual").value="";renderHistory();setStatus("Barcode captured successfully.");
-}
-function renderHistory(){
- $("history").innerHTML="";
- if(!scans.length){$("history").textContent="No scans yet.";return}
- scans.slice(0,30).forEach((s,i)=>{
-  const d=document.createElement("div");d.className="item";
-  const r=document.createElement("div");r.className="row";
-  const left=document.createElement("div");const b=document.createElement("strong");b.textContent=s.code;
-  const sm=document.createElement("small");sm.textContent="Scan "+(scans.length-i)+" • "+s.time;
-  left.append(b,document.createElement("br"),sm);
-  const btn=document.createElement("button");btn.className="secondary";btn.textContent="Copy";
-  btn.onclick=()=>copyText(s.code);r.append(left,btn);d.append(r);$("history").append(d);
- });
-}
-async function copyText(t){
- try{await navigator.clipboard.writeText(t);setStatus("Copied: "+t)}
- catch(e){setStatus("Clipboard unavailable. Select and copy the barcode manually.")}
-}
-$("start").onclick=async()=>{
- if(!window.Html5Qrcode){setStatus("Scanner library did not load. Check internet and reload.");return}
- try{
-  if(!scanner)scanner=new Html5Qrcode("reader");
-  await scanner.start({facingMode:"environment"},{fps:12,qrbox:{width:260,height:140},aspectRatio:1.5},
-   text=>{if(text!==latest)addScan(text)},()=>{});
-  running=true;$("start").disabled=true;$("stop").disabled=false;setStatus("Camera is running. Point it at a product barcode.");
- }catch(e){setStatus("Could not start camera: "+(e.message||e)+" — allow camera permission and use HTTPS.");}
-};
-$("stop").onclick=async()=>{
- if(scanner&&running){try{await scanner.stop();}catch(e){}running=false;}
- $("start").disabled=false;$("stop").disabled=true;setStatus("Camera stopped.");
-};
-$("copy").onclick=()=>copyText(latest);
-$("open").onclick=()=>window.open("https://babylon.myntrainfo.com/","_blank","noopener");
-$("add").onclick=()=>addScan($("manual").value);
-$("manual").addEventListener("keydown",e=>{if(e.key==="Enter")addScan($("manual").value)});
-$("clear").onclick=()=>{scans=[];latest="";$("latest").textContent="No barcode scanned yet";$("copy").disabled=true;$("copyall").disabled=true;renderHistory();setStatus("History cleared.")};
-$("copyall").onclick=()=>copyText(scans.map(s=>s.code).join("\n"));
-</script>
-</body></html>
+const $=id=>document.getElementById(id);let scanner=null,running=false,lastCode="",history=[],qc=[],stn=[],pick=[];
+function openLink(url){window.open(url,"_blank","noopener")}
+function setStatus(id,msg){$(id).textContent=msg}
+function addScan(code){code=String(code||"").trim();if(!code)return;lastCode=code;history.unshift({code,time:new Date().toLocaleString()});$("latest").textContent=code;$("copyLatest").disabled=false;renderHistory();$("qcCode").value=code;$("stnCode").value=code;$("pickCode").value=code;setStatus("camstatus","Captured: "+code)}
+async function copy(t,id="camstatus"){try{await navigator.clipboard.writeText(t);setStatus(id,"Copied to clipboard.")}catch(e){setStatus(id,"Clipboard unavailable. Long-press the code to copy it.")}}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$("page-"+b.dataset.page).classList.remove("hidden");document.querySelectorAll(".tile").forEach(x=>x.classList.toggle("active",x===b));if(b.dataset.page==="scanner")setStatus("camstatus","Ready. Start camera and allow permission.")});
+$("start").onclick=async()=>{if(!window.Html5Qrcode){setStatus("camstatus","Scanner library could not load. Check internet and reload.");return}try{if(!scanner)scanner=new Html5Qrcode("reader");await scanner.start({facingMode:"environment"},{fps:12,qrbox:{width:260,height:150}},txt=>{if(txt!==lastCode)addScan(txt)},()=>{});running=true;$("start").disabled=true;$("stop").disabled=false;setStatus("camstatus","Camera is running. Point it at a barcode.")}catch(e){setStatus("camstatus","Camera error: "+(e.message||e)+". Use HTTPS and allow camera permission.")}};
+$("stop").onclick=async()=>{if(scanner&&running){try{await scanner.stop()}catch(e){}running=false}$("start").disabled=false;$("stop").disabled=true;setStatus("camstatus","Camera stopped.")};
+$("copyLatest").onclick=()=>copy(lastCode);$("manualAdd").onclick=()=>{addScan($("manualCode").value);$("manualCode").value=""};$("manualCode").onkeydown=e=>{if(e.key==="Enter")$("manualAdd").click()};
+function renderHistory(){let el=$("historyList");el.innerHTML="";if(!history.length){el.textContent="No scans yet.";return}history.forEach(x=>{let d=document.createElement("div");d.className="listrow";d.textContent=x.code;let s=document.createElement("small");s.textContent=x.time;d.append(s);el.append(d)});$("copyAll").disabled=false}
+$("clearHistory").onclick=()=>{history=[];lastCode="";$("latest").textContent="No barcode yet";$("copyLatest").disabled=true;renderHistory()};$("copyAll").onclick=()=>copy(history.map(x=>x.code).join("\n"));
+function addRecord(arr,code,meta,box){arr.unshift({code,meta,time:new Date().toLocaleString()});renderRecords(arr,box)}
+function renderRecords(arr,id){let el=$(id);el.innerHTML="";if(!arr.length){el.textContent="No records yet.";return}arr.forEach(x=>{let d=document.createElement("div");d.className="listrow";d.textContent=x.code;let s=document.createElement("small");s.textContent=x.meta+" • "+x.time;d.append(s);el.append(d)})}
+$("qcAdd").onclick=()=>{let c=$("qcCode").value.trim();if(!c){setStatus("qcStatus","Enter or scan an item code.");return}addRecord(qc,c,$("qcResult").value+($("qcRemark").value?" • "+$("qcRemark").value:""),"qcList");$("qcRemark").value="";setStatus("qcStatus","Local note saved. Not submitted to Babylon.")};
+$("stnAdd").onclick=()=>{let c=$("stnCode").value.trim();if(!c){setStatus("stnStatus","Enter or scan a barcode.");return}addRecord(stn,c,"STN: "+($("stnRef").value.trim()||"Not entered"),"stnList");$("stnCode").value="";setStatus("stnStatus","Added to personal STN list.")};
+$("pickAdd").onclick=()=>{let c=$("pickCode").value.trim();if(!c){setStatus("pickStatus","Enter or scan a barcode.");return}addRecord(pick,c,"Task: "+($("pickRef").value.trim()||"Not entered"),"pickList");$("pickCode").value="";setStatus("pickStatus","Added to personal picking list.")};
+$("stnCopy").onclick=()=>copy(stn.map(x=>x.meta+" : "+x.code).join("\n"),"stnStatus");$("pickCopy").onclick=()=>copy(pick.map(x=>x.meta+" : "+x.code).join("\n"),"pickStatus");
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
